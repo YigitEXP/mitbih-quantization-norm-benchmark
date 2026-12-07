@@ -111,5 +111,5 @@ Kuantize edilmiş `INT8` ağırlık matrisleri `onnx_to_mem.py` ile 2's compleme
 | **Slice Registers (FF)** | **0** | 126,800 | **%0.00** |
 | **DSP48E1** | **0** | 240 | **%0.00** |
 
-* **Donanım Çıkarımı:** `(* rom_style = "block" *)` direktifi ve `$readmemh` başlatması sayesinde ağırlık tabloları mantık kapısı (`LUT`) harcamadan doğrudan fiziksel Block RAM birimlerine yerleşmiştir. Tüm ağın (~32 KB) ağırlıkları Nexys4 DDR bellek kapasitesinin yalnızca **~%6**'sını kullanır.
+* **Donanım Çıkarımı:** `(* rom_style = "block" *)` direktifi ve `$readmemh` başlatması sayesinde ağırlık tabloları mantık kapısı (`LUT`) harcamadan doğrudan fiziksel Block RAM birimlerine yerleşmiştir. Tüm ağın (yaklaşık 32 KB) ağırlıkları Nexys4 DDR bellek kapasitesinin yalnızca **%6**'sını kullanır.
 
