@@ -96,10 +96,20 @@ mitbih-quantization-norm-benchmark/
 
 ---
 
-## Kurulum ve Çalıştırma
+---
 
-```bash
-pip install torch numpy onnxruntime wfdb
-python scripts/quantize_1dcnn.py
-python scripts/real_arrhythmia_valid.py
-```
+## FPGA Donanım Sentezi (Digilent Nexys4 DDR)
+
+Kuantize edilmiş `INT8` ağırlık matrisleri `onnx_to_mem.py` ile 2's complement hexadecimal `.mem` formatına dönüştürülmüş ve **Xilinx Vivado 2023.1** üzerinde **Artix-7 (`xc7a100tcsg324-1`)** hedef yongası için sentezlenmiştir.
+
+### Kaynak Kullanım Özeti (`ecg_weight_rom` - Katman 1)
+
+| Kaynak Tipi | Kullanılan | Toplam Kapasite | Kullanım Oranı |
+| :--- | :---: | :---: | :---: |
+| **Block RAM Tile (`RAMB18E1`)** | **0.5** (18 Kb) | 135 | **%0.37** |
+| **Slice LUTs** | **0** | 63,400 | **%0.00** |
+| **Slice Registers (FF)** | **0** | 126,800 | **%0.00** |
+| **DSP48E1** | **0** | 240 | **%0.00** |
+
+* **Donanım Çıkarımı:** `(* rom_style = "block" *)` direktifi ve `$readmemh` başlatması sayesinde ağırlık tabloları mantık kapısı (`LUT`) harcamadan doğrudan fiziksel Block RAM birimlerine yerleşmiştir. Tüm ağın (~32 KB) ağırlıkları Nexys4 DDR bellek kapasitesinin yalnızca **~%6**'sını kullanır.
+

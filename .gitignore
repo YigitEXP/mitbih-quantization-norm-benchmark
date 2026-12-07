@@ -6,3 +6,15 @@ venv/
 .DS_Store
 Thumbs.db
 mitdb/
+# Vivado gecici sentez ve simulasyon dosyalari
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.xpr
+*.jou
+*.log
+*.str
+.Xil/
+__pycache__/
