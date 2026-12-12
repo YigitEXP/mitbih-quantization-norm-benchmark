@@ -116,7 +116,7 @@ def main():
 
     model.eval().cpu()
 
-    model_dir = Path(__file__).resolve().parent.parent / "models" / "mitbih"
+    model_dir = Path(__file__).resolve().parent.parent / "models"
     model_dir.mkdir(parents=True, exist_ok=True)
     fp32_path = str(model_dir / "mitbih_fp32.onnx")
     prep_path = str(model_dir / "mitbih_prep.onnx")

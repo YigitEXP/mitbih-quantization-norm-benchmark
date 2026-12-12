@@ -5,15 +5,33 @@ PyTorch ile eğitilen 1D-CNN EKG/Aritmi sınıflandırma modellerinin `QOperator
 ## Dizin Yapısı
 
 ```text
-mitbih-quantization-norm-benchmark/
-├── assets/
-│   └── mitbih_int8.onnx.png          # Kuantize model veri yolu diyagramı
-├── models/
-│   ├── ecg_1dcnn/                    # 5 sınıflı 1D-CNN ONNX modelleri (FP32, Prep, INT8)
-│   └── mitbih/                       # MIT-BIH N/V aritmi ONNX modelleri (FP32, Prep, INT8)
-├── scripts/
-│   ├── quantize_1dcnn.py             # 1D-CNN statik INT8 kuantizasyon & benchmark betiği
-│   └── real_arrhythmia_valid.py      # MIT-BIH gerçek hasta verisi normalizasyon & doğrulama betiği
+MIT-BIH/
+├── assets/                          # README görselleri ve diyagramlar
+├── models/                          # Yalnızca aktif ONNX modelleri (mitbih_fp32, prep, int8)
+├── fpga_export/
+│   ├── weights/                     # Sentezde BRAM'e gömülen ağırlıklar ve quant_params.vh
+│   │   ├── layer1_qlinearconv_weights.mem
+│   │   ├── layer2_qlinearconv_weights.mem
+│   │   ├── layer3_qlinearconv_weights.mem
+│   │   ├── layer4_qgemm_weights.mem
+│   │   └── quant_params.vh
+│   └── vectors/                     # Yalnızca simülasyon için üretilen test verileri
+│       ├── test_samples.mem
+│       └── expected_out.mem
+├── rtl/
+│   ├── src/                         # Sentezlenebilir donanım modülleri
+│   │   ├── conv1d_ch0_top.v
+│   │   ├── conv1d_mac_core.v
+│   │   └── ecg_weight_rom.v
+│   └── tb/                          # Doğrulama testbench dosyaları
+│       └── tb_conv1d_auto.v
+├── scripts/                         # Python kuantizasyon ve doğrulama betikleri
+│   ├── quantize_1dcnn.py
+│   ├── onnx_to_mem.py
+│   ├── export_test_vectors.py
+│   ├── verify_rtl_ch0.py
+│   └── real_arrhythmia_valid.py
+├── .gitignore
 └── README.md
 ```
 
